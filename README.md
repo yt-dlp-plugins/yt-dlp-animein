@@ -1,21 +1,13 @@
+> [!NOTE]
+> Kalau masih punya rasa bersalah dan sedikit empati sama animator yang gajinya pas-pasan, **tontonlah di situs legal**. Script ini cuma buat yang udah pasrah sama keadaan.
+
 ## **Plugin ekstraktor [yt-dlp](https://github.com/yt-dlp/yt-dlp) untuk [animeinweb](https://animeinweb.com/). Mendukung pengunduhan episode tunggal, playlist lengkap, dan fitur pencarian langsung dari terminal.**
 
 ## **Instalasi**
 ```bash
-python -m pip install -U https://github.com/yt-dlp-plugins/yt-dlp-animein/archive/main.zip
+python -m pip install -U https://codeberg.org/Jembut-Foundation/yt-dlp-animein/archive/main.zip
 ```
 
-### **ARCH LINUX ONLY (Fast Way)**
-```bash
-mkdir -p /tmp/build-animein && \
-curl https://raw.githubusercontent.com/yt-dlp-plugins/yt-dlp-animein/main/PKGBUILD -o /tmp/build-animein/PKGBUILD && \
-makepkg -sifc -D /tmp/build-animein
-```
-### **Uninstall**
-**Gunakan pacman,jangan gunakan ~~sudo rm -rf / --no-preserve-root~~**
-```bash
-sudo pacman -Rns yt-dlp-animein-git --noconfirm
-```
 ---
 
 ## **Cara penggunaan**
@@ -58,7 +50,7 @@ ytdl-raw-options-append="ignore-no-formats-error="
 ```
 **Cara Cepat (Copy-Paste ke Terminal):**
 ```bash
-tee -a <<EOF >> ~/.config/mpv/mpv.conf
+tee -a  ~/.config/mpv/mpv.conf <<EOF
 [animein]
 profile-cond=path:find('storages%.animein%.net')
 referrer="https://animeinweb.com/"
@@ -66,12 +58,3 @@ ytdl-raw-options-append="ignore-no-formats-error="
 EOF
 ```
 ---
-
-## **Dukung Proyek Ini ☕**
-**Kalau ekstraktor ini ngebantu kamu hemat waktu, pertimbangkan buat traktir kopi biar saya semangat maintenance terus:** <!--tapi boong-->
-
-<div align="left">
-
-[![Trakteer](https://img.shields.io/badge/Trakteer-asep5k-red?style=for-the-badge&logo=trakteer&logoColor=white "Trakteer")](https://trakteer.id/asep5k) [![PayPal](https://img.shields.io/badge/PayPal-Donate-blue?style=for-the-badge&logo=paypal "PayPal")](https://paypal.me/rezaoctavian496) [![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg "Ko-fi")](https://ko-fi.com/aspe)
-
-</div>
