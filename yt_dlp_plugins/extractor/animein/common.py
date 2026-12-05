@@ -146,7 +146,7 @@ class AnimeinBaseIE(InfoExtractor):
             'thumbnails': [
                 {
                     'url': self._format_thumbnail_url(episode_data.get('image')),  # type: ignore
-                    'http_headers': {'referer': self.BASE_URL},
+                    'http_headers': {'referer': 'https://animeinweb.com/'},
                 }
             ],
         }
