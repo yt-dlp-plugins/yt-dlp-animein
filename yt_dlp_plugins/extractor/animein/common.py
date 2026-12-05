@@ -119,7 +119,7 @@ class AnimeinBaseIE(InfoExtractor):
                 'filesize': int(float(file_size_raw) * 1024**2) if file_size_raw else None,
                 'height': parse_resolution(quality).get('height') if quality else None,
                 'width': (int(quality.replace('p', '')) * 16 // 9) if (quality and 'p' in quality) else None,
-                'http_headers': {'referer': self.BASE_URL},
+                'http_headers': {'referer': 'https://animeinweb.com/'},
             }
 
     # ==========================================
