@@ -1,17 +1,22 @@
 [build-system]
-requires = ["hatchling"]
-build-backend = "hatchling.build"
+requires = ["uv_build>=0.13.4,<0.14"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-root = ""
+module-name = "yt_dlp_plugins"
+namespace = true
 
 [project]
 name = "yt-dlp-animein"
-dynamic = ["version"]
+version = "2.2.12"
 requires-python = ">=3.10"
 readme = "README.md"
 description = "yt-dlp extractor for animeinweb.com"
 
 authors = [
-    { name = "asepsukasusunirvatia" },
-    { email = "asepdev.git@gmail.com" },
+    { name = "Asep5K" },
+    { email = "Asep5K@proton.me" },
 ]
 
 keywords = ["yt-dlp", "yt-dlp plugins", "custom extractor", "animein"]
@@ -69,8 +74,3 @@ multiline-quotes = "single"
 docstring-quotes = "double"
 avoid-escape = false
 
-[tool.hatch.build.targets.wheel]
-packages = ["yt_dlp_plugins"]
-
-[tool.hatch.build.targets.sdist]
-only-include = ["/yt_dlp_plugins", "/LICENSE", "/README.md", "/pyproject.toml"]

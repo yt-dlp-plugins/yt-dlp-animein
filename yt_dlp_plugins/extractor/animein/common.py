@@ -1,3 +1,7 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
+#  Copyright (C) 2026  Asep5K
+#
 from collections.abc import Iterator
 from typing import Any
 
@@ -6,8 +10,8 @@ from yt_dlp.utils import (
     ExtractorError,
     LazyList,
     parse_resolution,
-    urljoin,
     str_to_int,
+    urljoin,
 )
 
 
@@ -19,8 +23,7 @@ class AnimeinBaseIE(InfoExtractor):
     # ==========================================
     IE_NAME = 'animein'
     ANIMEIN_BASE_URL_RE = r'https://animeinweb\.com/anime/%s'
-    BASE_URL = 'https://animeinweb.com/'  # || https://xyz-api.animein.net
-    _HEADERS = {'x-proxy-secret': 'animein-secure-proxy-key-123'}
+    BASE_URL = 'https://xyz-api.animein.net'  # || https://animeinweb.com
 
     # ==========================================
     # 2. BASE API METHODS (DRIVER)
@@ -32,58 +35,53 @@ class AnimeinBaseIE(InfoExtractor):
             video_id=video_id,
             query=query,
             **kwargs,
-            headers=self._HEADERS,
         )
 
     def _get_anime_info(self, anime_id: str) -> dict[str, Any] | None:
         """Buat ambil judul anime doang sih wkwk"""
         metadata = self._call_api(
-            path=f'/api/proxy/3/2/movie/detail/{anime_id}',
+            path=f'/3/2/movie/detail/{anime_id}',
             video_id=anime_id,
             note='Downloading anime info JSON',
         )
-        return metadata.get('data', {}).get('movie', [])
+        return metadata.get('data', {}).get('movie', {}) or {}
 
     def _search_anime(self, query: str, page_num: int = 0) -> list[dict[str, Any]] | None:
         response = self._call_api(
-            path='/api/proxy/3/2/explore/movie',
+            path='/3/2/explore/movie',
             video_id=query,
             query={'page': page_num, 'sort': 'views', 'keyword': query},
         )
-        return response.get('data', {}).get('movie', [])
+        return response.get('data', {}).get('movie', []) or []
 
     def _get_episode_info(self, episode_id: str, episode: str) -> list[dict[str, Any]] | None:
-        cache_file = f'{episode_id}_{episode}'
-        if (episode_info := self.cache.load('animein', cache_file)) is None:
-            episode_info = self._call_api(
-                path=f'/api/proxy/3/2/episode/streamnew/{episode_id}',
-                video_id=episode_id,
-                note=f'Downloading info for {episode.lower()}',
-            )
-            self.cache.store('animein', cache_file, episode_info)
-        return episode_info.get('data', {}).get('server', [])
+        episode_info = self._call_api(
+            path=f'/3/2/episode/streamnew/{episode_id}',
+            video_id=episode_id,
+            note=f'Downloading info for {episode.lower()}',
+        )
+        return episode_info.get('data', {}).get('server', []) or []
 
     def _fetch_episode_list_page(self, anime_id: str, page_num: int = 0) -> list[dict[str, Any]]:
         self.write_debug(f'Fetching page {page_num} for anime {anime_id}')
         response = self._call_api(
-            path=f'/api/proxy/3/2/movie/episode/{anime_id}',
+            path=f'/3/2/movie/episode/{anime_id}',
             video_id=anime_id,
             query={'page': page_num},
             note=f'Downloading page {page_num}',
         )
-        return response.get('data', {}).get('episode', [])
+        return response.get('data', {}).get('episode', []) or []
 
     # ==========================================
     # 3. PROCESSING HELPERS
     # ==========================================
     def _get_the_last_page(self, anime_id: str, max_eps: int = 30) -> tuple[int, list[dict[str, Any]]]:
         data_eps = self._call_api(
-            path=f'/api/proxy/3/2/movie/episode/{anime_id}',
+            path=f'/3/2/movie/episode/{anime_id}',
             video_id=anime_id,
             note='Getting last page',
         )
-
-        episodes = data_eps.get('data', {}).get('episode', [])
+        episodes = data_eps.get('data', {}).get('episode', []) or []
 
         if not episodes:
             raise ExtractorError(
@@ -108,8 +106,8 @@ class AnimeinBaseIE(InfoExtractor):
             return urljoin('https://xyz-api.animein.net', p)
         return p
 
-    def _yield_formats(self, episode_id: str, episode: str) -> Iterator[dict[str, any]]:
-        for stream in self._get_episode_info(episode_id, episode):
+    def _yield_formats(self, episode_id: str, episode: str) -> Iterator[dict[str, Any]]:
+        for stream in self._get_episode_info(episode_id, episode):  # type: ignore
             if (stream_type := stream.get('type')) != 'direct':
                 continue
             quality = stream.get('quality')
@@ -147,7 +145,7 @@ class AnimeinBaseIE(InfoExtractor):
             'categories': [c.strip() for c in anime_data.get('categories', '').split(',') if c],
             'thumbnails': [
                 {
-                    'url': self._format_thumbnail_url(episode_data.get('image')),
+                    'url': self._format_thumbnail_url(episode_data.get('image')),  # type: ignore
                     'http_headers': {'referer': self.BASE_URL},
                 }
             ],
